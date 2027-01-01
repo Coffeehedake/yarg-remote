@@ -1,0 +1,22 @@
+# Dependency updates for yarg-remote, run by dependabot-gitlab on Vault2
+# (http://192.168.2.7:8082). Registered 2026-12-31 as the first project on that
+# instance, chosen because it has 17 pinned dependencies and nothing running
+# depends on it.
+#
+# NOTE: this project has no .gitlab-ci.yml, so an update MR triggers NO pipeline.
+# Nothing can deploy from a merge here -- and nothing verifies the build either.
+# Read the diff rather than waiting for a green check that will never appear.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-merge-requests-limit: 5
+    # Majors separately from the routine patch noise: React 18 -> 19 and
+    # Capacitor 8.x are both in here and are not drive-by merges.
+    groups:
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
